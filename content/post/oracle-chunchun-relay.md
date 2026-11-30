@@ -3,19 +3,18 @@ cms_kind: post
 title: 甲骨文云「玄龟开甲」：免费套春川网络落地其他区域、多区域组网
 date: 2026-11-30T13:00:00+08:00
 draft: false
+summary: 用甲骨文免费额度把春川节点当网络入口，靠 DRG+RPC 组网、NLB 套网把流量落地到其他区域（如圣何塞）的两条实践路线。
+slug: oracle-chunchun-relay
 tags:
   - Oracle Cloud
   - 甲骨文
   - 春川
   - 组网
   - 网络
-summary: 用甲骨文免费额度把春川节点当网络入口，靠 DRG+RPC 组网、NLB 套网把流量落地到其他区域（如圣何塞）的两条实践路线。
-slug: "oracle-chunchun-relay"
 cover:
   image: /images/oracle-chunchun-relay/872362acd25a14ef802169ad0ce24b90c996870a.jpeg
   alt: 甲骨文多区域组网链路示意
 ---
-
 > **转载说明**：本文整理自 Linux DO 论坛用户 [@wsadkjhl](https://linux.do/u/wsadkjhl) 的帖子
 > [甲骨文 云 玄龟开甲 免费套春川网络落地其他区域 多区域组网](https://linux.do/t/topic/2934050)（发布于 2026-09-22）。
 > 原文版权归原作者所有，此处仅作个人学习存档，文中配图转存自原帖；如有侵权请联系删除。
@@ -34,15 +33,13 @@ cover:
 
 **提醒下: A 不一定是春川，但是甲骨这也没几个好区域,佬们自测哈。**
 
-忘了在哪个佬那看到的这个了 看本地到哪个区域延迟低 网址: **oracle点rui3点com**
+忘了在哪个佬那看到的这个了 看本地到哪个区域延迟低 网址: **oracle.rui3.com**
 
 **甲骨文区域间延迟参考**
 
 甲骨文区间延迟参考：网络->区域间延迟。
 
 ![](/images/oracle-chunchun-relay/c6101507019dcc844af7b7d71c7367ebcf7cf66b.png)
-
-看到 [@1molchuan](https://linux.do/u/1molchuan) 佬的一个帖子[你的甲骨文速度太慢了 不方便做手工了 怎么办才能快一点呢？](https://linux.do/t/topic/2926393)就实践下佬的思路。
 
 **结构：**
 
@@ -96,8 +93,6 @@ Define tenancy Requestor as <发起方租户的OCID>
 Define group RequestorGroup as <发起方管理员组的OCID>
 Admit group RequestorGroup of tenancy Requestor to manage remote-peering-to in tenancy
 ```
-
-每个区域创建网络，创建网络（vcn）不说了有需要请看前篇[甲骨文 云 玄龟开甲 建实例 看用量](https://linux.do/t/topic/2908065)
 
 **建drg+rpc**
 
@@ -208,25 +203,23 @@ Admit group RequestorGroup of tenancy Requestor to manage remote-peering-to in t
    ![](/images/oracle-chunchun-relay/e33868e552eb20dccf05a93eeb6cacb1017a4283.png)
 
    ![](/images/oracle-chunchun-relay/71a3e26788159871e387704d0624d5dc718dbba5.png)
-
 2. 配置监听程序 名字：随便 流量类型：我选的tcp/udp 根据实际需求 ip协议：先加ip4的 超时时间：设置 其他默认 点下一步
 
    ![](/images/oracle-chunchun-relay/fec357b3de0f8602468ca48028c4912428bac91d.png)
 
    ![](/images/oracle-chunchun-relay/cf7ac518d3c47e146c73abbc5c262c875d84242d.png)
-
 3. 选择后端(后端就是B区域的机器内网ip) 名字：随便 保留源ip: 关掉 关掉了才能通过ip加后端 健康检查：端口填正确 服务器启一个默认nginx就行 如果**不关注健康检查** 就开启失败时打开 其他默认
 
-   ![](/images/oracle-chunchun-relay/0157f37b7d7e68f5f6bf05d83a79e8ee3c6d59f6.png)
+     ![](/images/oracle-chunchun-relay/0157f37b7d7e68f5f6bf05d83a79e8ee3c6d59f6.png)
 
-   ![](/images/oracle-chunchun-relay/e0a4343a008765a9d84cd36d1f2721e097bc1f53.png)
+     ![](/images/oracle-chunchun-relay/e0a4343a008765a9d84cd36d1f2721e097bc1f53.png)
 
-   ![](/images/oracle-chunchun-relay/d798b9b95b617ab7cb6848fa48851dff04d98f46.png)
+     ![](/images/oracle-chunchun-relay/d798b9b95b617ab7cb6848fa48851dff04d98f46.png)
 
-   ![](/images/oracle-chunchun-relay/5bded10cd00cca5d6970a1f8706c3d28f42b5567.png)
+     ![](/images/oracle-chunchun-relay/5bded10cd00cca5d6970a1f8706c3d28f42b5567.png)
 
-   ![](/images/oracle-chunchun-relay/4f3cdf75793459a20bca27692d0d5ef69c364d0e.png)
- 直接点下一步然后点创建就完成了
+     ![](/images/oracle-chunchun-relay/4f3cdf75793459a20bca27692d0d5ef69c364d0e.png)
+   直接点下一步然后点创建就完成了
 
 安全列表记得放行你需要连的端口。
 
@@ -269,10 +262,3 @@ Admit group RequestorGroup of tenancy Requestor to manage remote-peering-to in t
 为啥说觉得呢 因为我没测试。
 
 到这吧 祝各位佬都能 玄龟开甲！
-
----
-
-**相关阅读**
-
-- [甲骨文 云 玄龟开甲 建实例 看用量](https://linux.do/t/topic/2908065)（同作者前一篇）
-- [你的甲骨文速度太慢了 不方便做手工了 怎么办才能快一点呢？](https://linux.do/t/topic/2926393)（@1molchuan，本文思路来源）

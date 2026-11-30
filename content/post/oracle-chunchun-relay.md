@@ -1,7 +1,7 @@
 ---
 cms_kind: post
 title: 甲骨文云「玄龟开甲」：免费套春川网络落地其他区域、多区域组网
-date: 2026-11-30T13:30:00+08:00
+date: 2026-11-30T13:00:00+08:00
 draft: false
 tags:
   - Oracle Cloud
